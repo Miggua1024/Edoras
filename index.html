@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1717">
+<title>EDORAS · 长风过洛汗 | Miggua1024</title>
+<meta name="description" content="一部用 Blender 制作的中洲短片。循着白马旗登上埃多拉斯，观看《长风过洛汗》，在动态手绘地图里走进洛汗王城。">
+<meta property="og:title" content="EDORAS · The Wind Over the Mark">
+<meta property="og:description" content="洛汗王城埃多拉斯 · 一部三维短片，一张会呼吸的地图。">
+<meta property="og:image" content="https://miggua1024.github.io/Edoras/media/share.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/sun.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="media/dawn.webp">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="sun" viewBox="-26 -26 52 52">
+<g id="spoke"><path fill="currentColor" stroke="none" d="M0 -25L2.6 -11L0 -9L-2.6 -11Z M4.5 -16L7.5 -18L7.8 -14L4 -10Z"/></g>
+<use href="#spoke" transform="rotate(45)"/><use href="#spoke" transform="rotate(90)"/><use href="#spoke" transform="rotate(135)"/><use href="#spoke" transform="rotate(180)"/><use href="#spoke" transform="rotate(225)"/><use href="#spoke" transform="rotate(270)"/><use href="#spoke" transform="rotate(315)"/><circle r="8"/><circle r="5" fill="currentColor"/>
+</symbol>
+<symbol id="knot" viewBox="0 0 80 80"><path d="M3 78V3H78M8 59V8H59M3 56C3 19 52 32 44 17S15 27 8 8C27 15 2 36 17 44S19 3 56 3M3 68L8 59 3 50M68 3L59 8 50 3"/></symbol>
+<symbol id="crest" viewBox="0 0 300 78">
+<defs>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff0bb"/><stop offset=".52" stop-color="#e4bc75"/><stop offset="1" stop-color="#ac773a"/></linearGradient>
+<g id="steed">
+<path stroke="none" fill="url(#metal)" fill-rule="evenodd" d="M134 68C111 70 92 65 89 53Q87 47 90 38Q85 41 79 41L69 49Q62 52 57 45L56 40L72 23L74 17L69 6L81 13L81 3L87 12Q104 11 119 29Q109 22 101 24Q111 27 115 35Q109 31 104 32C111 40 109 56 134 68ZM74 28L82 24Q81 30 74 28M59 42Q63 36 64 40L60 44ZM88 19C107 21 94 53 119 63C102 54 110 23 88 19ZM97 28Q98 38 87 37Q95 40 97 28"/>
+<path stroke-width="1.85" d="M92 8Q111 9 123 28M113 37C124 59 84 78 66 62C57 53 42 43 30 52S47 76 70 59Q83 49 80 45M86 47C77 69 40 73 39 58S64 55 75 64Q95 78 138 71M108 14L118 18L133 16"/>
+<path stroke="none" fill="currentColor" d="M116 37Q137 64 146 65Q130 68 116 37M51 45Q39 36 14 46Q39 41 51 45M18 56L27 59L18 62L0 59Z"/>
+</g></defs>
+<use href="#steed"/><use href="#steed" transform="translate(300 0)scale(-1 1)"/>
+<use href="#sun" x="119" y="5" width="62" height="62"/><path d="M123 32Q120 53 150 71Q180 53 177 32M150 67L155 72L150 77L145 72Z"/>
+</symbol>
+
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z" fill="currentColor" stroke-width=".8"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 4V20M16 4V20" stroke-width="3.2"/></symbol>
+<symbol id="compass" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><path d="M20 0V9M20 31V40M0 20H9M31 20H40M7 7L10 10M30 30L33 33M33 7L30 10M10 30L7 33M26 9L24 23L14 31L16 17Z"/><path d="M26 9L24 23L16 17Z" fill="currentColor"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol>
+<symbol id="arrow" viewBox="0 0 36 18"><path d="M1 9H34M25 2L34 9L25 16M3 6L7 9L3 12"/></symbol>
+<symbol id="flourish" viewBox="0 0 320 34"><g id="frond"><path d="M160 17C129 -10 115 36 94 20C75 5 115 3 113 20C111 32 80 14 59 16H8M151 17C126 -2 112 31 89 17L49 17M152 17Q139 30 123 20M152 17L160 9M160 2L145 17L160 32"/><path d="M0 17L16 14L25 17L16 20Z" fill="currentColor"/></g><use href="#frond" transform="translate(320 0)scale(-1 1)"/><path fill="currentColor" d="M160 10L166 17L160 24L154 17Z"/></symbol>
+</defs></svg>
+<header>
+<a class="brand" href="#home" aria-label="Edoras"><svg><use href="#crest"/></svg><span>EDORAS</span></a>
+<nav><a href="#home" data-t="home">首页</a><a href="#film" data-t="film">正片</a><a href="#atlas" data-t="atlas">王城地图</a><a href="#craft" data-t="craft">制作幕后</a></nav>
+<button id="lang" aria-label="English"><span>中</span><i></i><span>EN</span></button>
+</header>
+<main>
+<section id="home" aria-label="Edoras">
+<div id="landscape">
+<img class="vista" src="media/dawn.webp" alt="" fetchpriority="high">
+<video class="vista" muted playsinline disablepictureinpicture preload="none"></video>
+</div>
+<div class="haze"></div>
+<div class="mast">
+<h1 aria-label="Edoras · The Wind Over the Mark"><img src="media/title.webp" fetchpriority="high" alt="EDORAS · 长风过洛汗"></h1>
+<p class="byline">The Wind Over the Mark</p>
+<div class="actions">
+<a class="primary" href="#film" data-watch="0"><svg><use href="#play"/></svg><span data-t="watch">观看正片</span><time>01:01</time></a>
+<a class="quiet" href="map.html" data-place="0"><svg><use href="#compass"/></svg><span data-t="enter">探索王城</span></a>
+</div>
+</div>
+<div class="ledge">
+<div class="shotcontrol"><button id="motion" aria-label="暂停动态"><svg><use href="#pause"/></svg></button><span id="shotName" aria-live="polite">破晓</span><div class="rule"></div><small id="number">01</small><small> / 03</small></div>
+<a href="#film" class="scroll" aria-label="向下浏览"><svg viewBox="0 0 38 44"><path d="M19 1V22M4 16L19 30L34 16M10 27L19 36L28 27"/><path fill="currentColor" d="M19 8L22 13L19 18L16 13Z"/></svg></a>
+<div class="shifts">
+<button aria-pressed="true"><img src="media/dawn.webp" alt=""><span data-t="dawn">破晓</span></button>
+<button aria-pressed="false"><img src="media/141.webp" alt=""><span data-t="day">晴昼</span></button>
+<button aria-pressed="false"><img src="media/1430.webp" alt=""><span data-t="dusk">暮色</span></button>
+</div></div>
+</section>
+<section id="film" class="chapter">
+<div class="heading"><svg><use href="#flourish"/></svg><p class="eyebrow" data-t="roll">I　·　THE FILM</p><h2 data-t="movie">长风过洛汗</h2></div>
+<a class="poster" data-watch="0" href="media/the-wind-over-the-mark.mp4">
+<img src="media/141.webp" alt="Edoras" loading="lazy">
+<div class="round"><svg><use href="#play"/></svg></div><span data-t="filmnote">播放正片　·　01:01</span></a>
+<div class="reel">
+<a href="media/the-wind-over-the-mark.mp4#t=0" data-watch="0"><time>00:00</time><b data-t="valley">山谷初明</b></a>
+<a href="media/the-wind-over-the-mark.mp4#t=10" data-watch="10"><time>00:10</time><b data-t="gate">穿过南门</b></a>
+<a href="media/the-wind-over-the-mark.mp4#t=35" data-watch="35"><time>00:35</time><b data-t="hall">金殿之内</b></a>
+<a href="media/the-wind-over-the-mark.mp4#t=53" data-watch="53"><time>00:53</time><b data-t="night">暮火初燃</b></a>
+</div>
+</section>
+<section id="atlas" class="chapter">
+<div class="maptext">
+<p class="eyebrow" data-t="ii">II　·　THE ATLAS</p>
+<h2 data-t="chart">王城图志</h2>
+<p class="copy" data-t="chartcopy">白花开在道旁，马群在城下吃草。穿过南门，顺着炊烟走，在最后一个弯道抬头，就能看见金殿屋脊上的双马。</p>
+<a class="primary" data-place="0" href="map.html"><svg><use href="#compass"/></svg><span data-t="openmap">打开动态地图</span></a>
+<div class="waypoints"><a href="map.html?place=1" data-place="1" data-t="cairn">王冢</a><i></i><a href="map.html?place=3" data-place="3" data-t="south">南门</a><i></i><a href="map.html?place=4" data-place="4" data-t="market">早市</a><i></i><a href="map.html?place=7" data-place="7" data-t="palace">金殿</a></div>
+</div>
+<a href="map.html" class="chart" data-place="0"><img src="media/parchment.webp" loading="lazy" width="1086" height="1448" alt="Edoras · Rohan"></a>
+</section>
+<section id="craft" class="chapter">
+<div class="heading"><svg><use href="#flourish"/></svg><p class="eyebrow" data-t="iii">III　·　BEHIND THE SCENES</p><h2 data-t="making">重建埃多拉斯</h2></div>
+<div class="workshop">
+<div class="plates"><img loading="lazy" src="media/489.webp" alt="Meduseld"><a id="plan" href="media/plan.svg" target="_blank" rel="noopener"><svg><use href="#compass"/></svg><span data-t="blueprint">查看布景图</span></a></div>
+<article aria-live="polite"><div class="ordinal"><em id="page">01</em><i></i>03</div>
+<h3 id="subject">孤丘上的王城</h3><p id="prose" class="copy"></p>
+<div class="pager"><button id="last" aria-label="上一篇"><svg><use href="#arrow"/></svg></button><svg><use href="#sun"/></svg><button id="next" aria-label="下一篇"><svg><use href="#arrow"/></svg></button></div></article>
+</div>
+<dl><div><dt>Blender 5.3</dt><dd data-t="tools">建模与渲染</dd></div><div><dt>19</dt><dd data-t="shots">镜头</dd></div><div><dt>1,464</dt><dd data-t="frames">渲染帧</dd></div><div><dt>3,840 × 1,608</dt><dd data-t="master">母版分辨率</dd></div></dl>
+</section>
+</main>
+<footer><svg><use href="#crest"/></svg><span>MIGGUA1024</span><p data-t="fan">中洲爱好者独立制作 · 非官方作品</p><button id="creditBtn" data-t="ack">制作与资料来源</button><a href="#home" data-t="top">回到山巅 ↑</a></footer>
+<dialog id="cinema"><div class="toolbar"><span>EDORAS</span><button class="close"><svg><use href="#exit"/></svg></button></div><video id="movie" controls playsinline preload="none" poster="media/141.webp"><track kind="captions" src="sound-zh.vtt" srclang="zh" label="中文"><track kind="captions" src="sound-en.vtt" srclang="en" label="English"></video><div id="filmError" hidden><a href="media/the-wind-over-the-mark.mp4" data-t="direct">直接打开影片</a></div></dialog>
+<dialog id="world"><div class="toolbar"><span>EDORAS　·　<span data-t="atlas">王城地图</span></span><button class="close"><span data-t="back">返回</span><svg><use href="#exit"/></svg></button></div><iframe title="Edoras"></iframe></dialog>
+<dialog id="credits"><div class="toolbar"><span data-t="ack">制作与资料来源</span><button class="close"><svg><use href="#exit"/></svg></button></div>
+<div class="notes"><p data-t="creators">《长风过洛汗》由 Miggua1024 使用 Blender、Codex 与 Sound 制作。地图插画与封面使用 AI 辅助创作。灵感来自托尔金笔下的洛汗与《指环王》电影中的埃多拉斯。</p>
+<p data-t="edition">网站播放版为 1600 × 670，保留 24 帧／秒与立体声。金殿、聚落、河道和山体均经过艺术化处理。</p>
+<section lang="en"><h4>Terrain &amp; imagery</h4><p>Sourced from the LINZ Data Service and licensed by Toitū Te Whenua Land Information New Zealand, for re-use under CC BY 4.0.</p><p>Environment Canterbury (licensor), Aerial Surveys (producer), Toitū Te Whenua Land Information New Zealand (host and processor).<br><a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p><p>- <a target="_blank" rel="noopener" href="https://registry.opendata.aws/nz-elevation/">Canterbury LiDAR 1m DEM</a> · <a target="_blank" rel="noopener" href="https://nz-elevation.s3.ap-southeast-2.amazonaws.com/canterbury/canterbury_2020-2023/dem_1m/2193/collection.json">Collection metadata</a> · <a target="_blank" rel="noopener" href="https://data.linz.govt.nz/layer/121859-new-zealand-lidar-1m-dem/">LINZ national layer</a>. Collection title Canterbury LiDAR 1m DEM (2020–2025). Archive key canterbury_2020-2023. Four 1 m tiles BX18_10000_0202, 0203, 0302, 0303 in the core. For the wider valley, 42 overviews sampled at 8 m. The survey is rotated into the stage coordinate system, resampled, locally widened, graded for buildings and paths, and modified for dramatic relief. Rivers are individually remodelled. The adaptive mesh falls back to GLO-30 for areas beyond the survey.<br>- <a target="_blank" rel="noopener" href="https://nz-imagery.s3-ap-southeast-2.amazonaws.com/canterbury/canterbury_2024_0.2m/rgb/2193/collection.json">Canterbury 0.2m Rural Aerial Photos (2024)</a> · <a target="_blank" rel="noopener" href="https://github.com/linz/imagery/blob/master/docs/usage.md">LINZ imagery</a>. BX18_5000 grid, rows 04–06 and columns 03–06. Twelve overviews sampled at 3.2 m in EPSG:2193, mosaicked, masked, recoloured and used for tonal variation in the valley.<br>- Heights and visual features are transformed for a fictional environment. Unsuitable for navigation, surveying or engineering. No endorsement by the data providers is implied.</p><h4>Copernicus</h4><p><a target="_blank" rel="noopener" href="https://registry.opendata.aws/copernicus-dem/">Copernicus DEM GLO-30</a> · <a target="_blank" rel="noopener" href="https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf">Licence</a></p><p>produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved</p><p>The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30</p><p>The source windows around S44 E170 / E171 were merged, projected and adapted into the distant mountain scenery.</p><p>Sky and materials · <a href="https://polyhaven.com/license" target="_blank" rel="noopener">Poly Haven · CC0</a></p></section>
+</div></dialog>
+</body></html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="78" viewBox="0 0 300 78" fill="none" color="#b48b50" stroke="currentColor" stroke-width="2.3"><defs>
+<symbol id="sun" viewBox="-26 -26 52 52">
+<g id="spoke"><path fill="currentColor" stroke="none" d="M0 -25L2.6 -11L0 -9L-2.6 -11Z M4.5 -16L7.5 -18L7.8 -14L4 -10Z"/></g>
+<use href="#spoke" transform="rotate(45)"/><use href="#spoke" transform="rotate(90)"/><use href="#spoke" transform="rotate(135)"/><use href="#spoke" transform="rotate(180)"/><use href="#spoke" transform="rotate(225)"/><use href="#spoke" transform="rotate(270)"/><use href="#spoke" transform="rotate(315)"/><circle r="8"/><circle r="5" fill="currentColor"/>
+</symbol>
+<symbol id="crest" viewBox="0 0 300 78">
+<defs>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#d6a857"/><stop offset=".52" stop-color="#b78b4f"/><stop offset="1" stop-color="#95703f"/></linearGradient>
+<g id="steed">
+<path stroke="none" fill="url(#metal)" fill-rule="evenodd" d="M134 68C111 70 92 65 89 53Q87 47 90 38Q85 41 79 41L69 49Q62 52 57 45L56 40L72 23L74 17L69 6L81 13L81 3L87 12Q104 11 119 29Q109 22 101 24Q111 27 115 35Q109 31 104 32C111 40 109 56 134 68ZM74 28L82 24Q81 30 74 28M59 42Q63 36 64 40L60 44ZM88 19C107 21 94 53 119 63C102 54 110 23 88 19ZM97 28Q98 38 87 37Q95 40 97 28"/>
+<path stroke-width="1.85" d="M92 8Q111 9 123 28M113 37C124 59 84 78 66 62C57 53 42 43 30 52S47 76 70 59Q83 49 80 45M86 47C77 69 40 73 39 58S64 55 75 64Q95 78 138 71M108 14L118 18L133 16"/>
+<path stroke="none" fill="currentColor" d="M116 37Q137 64 146 65Q130 68 116 37M51 45Q39 36 14 46Q39 41 51 45M18 56L27 59L18 62L0 59Z"/>
+</g></defs>
+<use href="#steed"/><use href="#steed" transform="translate(300 0)scale(-1 1)"/>
+<use href="#sun" x="119" y="5" width="62" height="62"/><path d="M123 32Q120 53 150 71Q180 53 177 32M150 67L155 72L150 77L145 72Z"/>
+</symbol>
+</defs><use href="#crest"/></svg>

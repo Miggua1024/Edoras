@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-29 -29 58 58" fill="none" stroke="#f6ce84" color="#f6ce84"><circle r="28" fill="#112a22"/><defs><symbol id="sun" viewBox="-26 -26 52 52">
+<g id="spoke"><path fill="currentColor" stroke="none" d="M0 -25L2.6 -11L0 -9L-2.6 -11Z M4.5 -16L7.5 -18L7.8 -14L4 -10Z"/></g>
+<use href="#spoke" transform="rotate(45)"/><use href="#spoke" transform="rotate(90)"/><use href="#spoke" transform="rotate(135)"/><use href="#spoke" transform="rotate(180)"/><use href="#spoke" transform="rotate(225)"/><use href="#spoke" transform="rotate(270)"/><use href="#spoke" transform="rotate(315)"/><circle r="8"/><circle r="5" fill="currentColor"/>
+</symbol>
+</defs><use x="-26" y="-26" width="52" height="52" href="#sun"/></svg>

@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10241f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>埃多拉斯 · Edoras | 长风过洛汗</title>
+<style>*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--gold:#ebcb8b;--ink:#11251e;--ivory:#fff1ce;--fine:#cbad6a65;--bar:58px;--pad:clamp(20px,3.6vh,52px);color-scheme:dark}
+body{margin:0;background:#10241f;color:var(--ivory);font:16px Georgia,"Palatino Linotype","Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;padding:0;border:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.36;cursor:default}button:focus-visible,summary:focus-visible,#view:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;display:block;width:21px;height:21px;flex-shrink:0;pointer-events:none}
+img{display:block;user-select:none;-webkit-user-drag:none}
+.background,.background:after,.background:before,.border{position:fixed;inset:0;pointer-events:none}
+.background{background:var(--mountains) center/cover;z-index:-2}
+.background:before{content:"";background:linear-gradient(90deg,#071913a8,#0a241fef 57%,#0d2923ed 79%,#091a16cd),linear-gradient(0deg,#040a07d9,transparent 60%,#0b1613b0)}
+.background:after{content:"";opacity:.11;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.66' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.8' d='M0 0h150v150H0z'/%3E%3C/svg%3E");mix-blend-mode:overlay}
+.border{inset:13px;border:1px solid #b698584f;z-index:-1}.border svg{position:absolute;top:-3px;left:-3px;width:clamp(36px,5vw,83px);height:auto;color:#caa762ad;stroke-width:1.3}
+.border svg:nth-child(2){left:auto;right:-3px;transform:scaleX(-1)}.border svg:nth-child(3){top:auto;bottom:-3px;transform:scaleY(-1)}.border svg:last-child{inset:auto -3px -3px auto;transform:scale(-1)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(370px,39vw,calc(480px + 4vw));height:100vh;height:100dvh;max-width:calc(610px + 101vh);margin:auto;padding:0 clamp(30px,4.8vw,125px) 0 clamp(16px,2.2vw,50px)}
+.map{position:relative;min-height:0;margin:0 0 0 var(--bar)}
+#view{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#view.drag{cursor:grabbing}
+#sheet{position:absolute;width:1086px;height:1448px;top:0;left:0;transform-origin:0 0;box-shadow:0px 9px 20px 1px #0009,0 1px 3px #fddd9b80;pointer-events:none}
+#paper{height:100%;width:100%}
+#road,#pins{position:absolute;inset:0;width:100%;height:100%}
+#road{stroke:#ffedb4;stroke-width:10;opacity:.96}
+#road use{stroke:#9f3f1e;stroke-width:5;stroke-dasharray:8 10}
+.pin{width:42px;height:42px;position:absolute;top:-21px;left:-21px;display:grid;place-items:center;touch-action:none}
+.pin b{font:500 14px/1 Georgia,serif;background:radial-gradient(circle at 30% 18%,#345747,#102b22 80%);color:#ffe9ac;border-radius:50%;width:27px;height:27px;display:grid;place-items:center;border:1.5px solid #ffe19a;box-shadow:0 0 0 1.5px #453718,0 3px 5px #44220c80;transition:transform .22s}
+.pin.active b,.pin.lit b,.pin:focus-visible b{background:#8a291a;color:white;transform:scale(1.15);outline:1px solid #892b17;outline-offset:4px}
+.pin.active,.pin.lit,.pin:focus-visible{z-index:1}
+.pin span,.tools button:after{font:14px "Microsoft Yahei",sans-serif;position:absolute;color:#ffefc9;background:#0d211df5;border:1px solid #ccb177aa;box-shadow:0 3px 8px #09120855;white-space:nowrap;letter-spacing:.1em;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s;padding:5px 10px}
+.pin span{bottom:44px}.pin.lit span,.pin:focus-visible span{opacity:1;visibility:visible}
+.tools{position:absolute;left:calc(-1 * var(--bar));top:50%;transform:translateY(-50%);display:flex;align-items:center;flex-direction:column;color:#f7e4b7;z-index:4;box-shadow:0 4px 20px #0002;background:#0b1f19c9;border:1px solid var(--fine);padding:5px 2px}
+.tools button,.close,#menu,#prev,#theatre button{width:44px;height:44px;display:grid;place-items:center;position:relative}
+.tools button:after{content:attr(data-tip);left:105%;top:7px}
+.tools i{width:20px;height:1px;background:var(--fine);margin:6px}
+.tools button[aria-pressed=true]{color:var(--gold);background:#ceb87b21}
+.right{transform:rotate(180deg)}
+.folio{min-height:0;overflow:auto;scrollbar-width:thin;align-content:center;scrollbar-color:var(--fine) transparent;padding:var(--pad) 0 var(--pad) clamp(26px,4vw,68px)}
+.page{max-width:500px;margin:auto;display:grid;gap:clamp(14px,2.4vh,38px)}
+header,h2{margin:0;display:flex;align-items:center;justify-content:center;gap:16px;font-weight:400;color:var(--gold);font-size:14px;letter-spacing:.24em}
+header svg{width:30px;height:30px;margin-right:-7px}
+header b{font-weight:400}
+header span,h2 span{height:1px;background:linear-gradient(to right,transparent,#cda45bb8);flex:1;position:relative}
+header span:last-child,h2 span:last-child{transform:rotate(180deg)}
+header span:after,h2 span:after{content:"";background:#cca761;width:5px;height:5px;transform:translateY(-2px) rotate(45deg);position:absolute;right:0}
+.story{text-align:center}
+h1{font-size:clamp(38px,min(4.2vw,6.25vh),72px);font-weight:500;letter-spacing:.16em;margin:0 -.16em 0 0;line-height:1.23;text-shadow:0 3px 14px #061511}
+#latin{margin:7px -.38em 0 0;font-size:clamp(13px,1.65vh,19px);letter-spacing:.38em;color:var(--gold);text-transform:uppercase}
+.cinema{position:relative;margin:clamp(16px,3vh,44px) 3px 0}
+#frame{display:block;width:100%;position:relative;outline:1px solid #c7a05b98;outline-offset:3px;cursor:zoom-in;overflow:hidden;background:#101914}
+#frame:before{content:"";position:absolute;inset:0;box-shadow:inset 0 0 14px #24120042;z-index:1}
+#frame img{width:100%;aspect-ratio:1600/670;object-fit:cover;transition:transform .6s}
+#frame svg{position:absolute;right:0;top:0;background:#0b1b16b8;width:32px;height:32px;padding:7px}
+#dots{position:absolute;display:flex;bottom:0;left:50%;transform:translateX(-50%);background:linear-gradient(transparent,#071610ab);padding:3px 8px 1px}
+#dots button{width:30px;height:30px;display:grid;place-items:center}
+#dots button:after{content:"";height:6px;width:6px;border:1px solid #ffe6ae;transform:rotate(45deg);background:#1b2419ab}
+#dots button[aria-pressed=true]:after{background:#ffe6ae}
+#story{font-size:clamp(15px,1.86vh,20px);color:#e1dbc5;letter-spacing:.048em;line-height:1.9;text-align:justify;margin:clamp(16px,2.5vh,34px) 0 0;text-wrap:pretty}
+#actions,#nav,.gold,#home{display:flex;align-items:center;justify-content:center}
+#actions,.gold,#nav{width:100%}
+.gold{min-height:46px;letter-spacing:.19em;font-size:16px;font-weight:bold;color:#17261e;background:linear-gradient(108deg,#ba975b,#efd6a2 48%,#c3a063);outline:1px solid #6a532a88;outline-offset:-4px;gap:10px;box-shadow:0 3px 12px #0002;transition:filter .2s}
+#nav{gap:8px}#prev,#menu,#home{border:1px solid var(--fine);color:var(--gold);height:46px;flex-shrink:0}
+#home{width:32%;font-size:15px;letter-spacing:.08em}
+#next{letter-spacing:.08em;gap:6px}
+#menu{display:none}
+.entries{display:grid;grid-template-columns:1fr 1fr;gap:0 9%;margin-top:9px}
+.entries button{display:flex;align-items:center;gap:14px;height:clamp(35px,4.75vh,54px);font-size:clamp(15px,1.8vh,20px);color:#e9dec1;letter-spacing:.12em;text-align:left;border-bottom:1px solid #c8aa662b}
+.entries em{font:italic 15px Georgia;color:#d8b46b;letter-spacing:.06em}
+.entries button:after{content:"";width:5px;height:5px;border:1px solid var(--gold);border-left:0;border-bottom:0;transform:rotate(45deg);margin-left:auto;margin-right:6px;opacity:.6}
+.entries .active,.entries .lit{color:var(--gold);border-color:var(--gold)}
+.entries .active:after{border:1px solid var(--gold);background:var(--gold)}
+@media(hover:hover){.tools button:not(:disabled):hover,.close:hover,#menu:hover,#home:hover,#prev:hover,#theatre button:hover{background:#e7cb8e2b}
+.tools button:hover:after{opacity:1;visibility:visible}.gold:hover{filter:brightness(1.12)}#frame:hover img{transform:scale(1.045)}}
+dialog{background:#102923;color:#f0e3c1;border:1px solid var(--fine);padding:36px 32px;max-height:86dvh;width:min(92vw,540px);box-shadow:0 15px 55px #0008;scrollbar-width:thin}
+dialog::backdrop{background:#030c0be8;backdrop-filter:blur(5px)}
+dialog .close,#theatre .close{position:absolute;top:3px;right:3px;color:var(--gold)}
+dialog h2{font-size:21px}dialog p{line-height:1.85;font-size:15px}dialog summary{cursor:pointer;color:var(--gold)}
+#credits{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 Georgia;margin-top:16px}
+#theatre{background:transparent;border:0;box-shadow:none;width:96vw;max-width:none;height:96dvh;max-height:none;overflow:hidden;padding:0}
+#theatre[open]{display:flex;flex-direction:column;justify-content:center;align-items:center}
+#big{max-width:100%;max-height:calc(96dvh - 132px);outline:1px solid var(--fine);touch-action:pan-y}
+#theatre>div{display:flex;align-items:center;gap:5vw;text-align:center;margin-top:14px}#theatre strong{font-weight:400;letter-spacing:.12em}
+#count{display:block;color:var(--gold);font-size:12px;letter-spacing:.12em;margin-top:7px}
+#directory .entries{margin:16px 0 24px}#directory .entries button{height:46px}
+body.solo main{grid-template-columns:1fr;max-width:none;padding-right:var(--bar)}
+body.solo .folio,body.solo #pins,body.solo #road{display:none}
+@media(min-width:761px) and (max-height:800px){.page{gap:12px}.cinema{margin-top:16px}#story{margin-top:15px;line-height:1.7}#frame img{max-height:23vh}.entries{margin-top:2px}.entries button{height:34px}header svg{width:25px;height:25px}}
+@media(min-width:761px) and (max-height:696px){#index{display:none}#menu{display:grid}#actions{gap:8px}#frame img{max-height:28vh}}
+@media(max-width:760px){
+.border,header,#index{display:none}
+main,body.solo main{grid-template-columns:100%;grid-template-rows:1fr auto;max-width:none;padding:0}.map{margin:0;padding:0}
+#view{top:calc(44px + env(safe-area-inset-top))}
+.tools{height:44px;flex-direction:row;left:0;right:0;top:env(safe-area-inset-top);transform:none;justify-content:space-evenly;padding:0;border-width:0 0 1px}
+.tools i{height:19px;width:1px;margin:0}
+.tools button:after{left:0;top:100%}.tools button:last-child:after{left:auto;right:0}
+.folio{padding:14px max(16px,5vw) max(14px,env(safe-area-inset-bottom));max-height:43dvh;border-top:1px solid var(--fine);background:#102820e6}
+.page{max-width:540px;gap:12px}.story{display:grid;grid-template-columns:1fr 42%;align-items:center;gap:10px 5px;text-align:left}
+h1{font-size:clamp(23px,6.6vw,32px);letter-spacing:.1em;margin:0}
+#latin{font-size:11px;letter-spacing:.19em;margin:6px 0 0}
+.cinema{margin:0 3px}#dots{display:none}#frame svg{height:23px;width:23px;padding:4px}
+#story{grid-column:1/-1;font-size:14px;line-height:1.65;margin:0;letter-spacing:.02em}
+#menu{display:grid}#actions{gap:8px}.gold{font-size:15px;min-height:42px}
+#prev,#home,#menu{height:42px}#home{font-size:14px;letter-spacing:.01em}
+#nav,#actions{gap:6px}#next{font-size:14px;gap:2px;letter-spacing:0}
+.pin b{width:23px;height:23px;font-size:13px}
+dialog{padding:32px 19px}.entries button{gap:9px;letter-spacing:.04em}
+}
+@media(max-width:760px) and (max-height:680px){.folio{padding:10px 13px}.story{grid-template-columns:1fr 110px;gap:8px}.page{gap:8px}#story{font-size:13px;line-height:1.5}#latin{margin-top:2px}h1{font-size:22px}}
+@media(orientation:landscape) and (max-height:500px){main{grid-template-columns:55% 45%;grid-template-rows:1fr}.folio{max-height:100dvh;padding:14px;border:0}.page{gap:9px}#index,header{display:none}#menu{display:grid}.tools button{height:37px}#home{display:none}.pin b{width:19px;height:19px;font-size:11px}.pin{width:28px;height:28px;left:-14px;top:-14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Gilt edges and carved wood */
+body{font-family:Georgia,"Noto Serif SC","Songti SC","STSong","SimSun",serif}
+.border svg{height:clamp(36px,5vw,83px);color:#d6ab69bf}
+.background{background-position:50% 60%;background-color:#132822}
+.background:before{background:radial-gradient(ellipse at 48% 42%,#24443855,transparent 69%),linear-gradient(90deg,#091a17b8,#061915d6 40%,#0c2822ea 69%,#0c211fda),linear-gradient(0deg,#030b09df,transparent 62%,#06110e78)}
+.background:after{opacity:.2;mix-blend-mode:soft-light}
+#sheet{box-shadow:0 14px 29px #020604ad,0 1px 2px #eac99277}
+#paper{filter:sepia(.07) contrast(1.035)}
+.page{gap:clamp(14px,2vh,30px)}
+header{gap:10px}
+header svg{color:#e8c687;width:auto;height:clamp(47px,7.2vh,90px);aspect-ratio:300/78;margin:0;filter:drop-shadow(0 3px 3px #060f0b88)}
+header span{margin-top:6%;opacity:.9}
+h1{font-family:"STKaiti","Kaiti SC","KaiTi","Noto Serif SC","Songti SC",serif;font-size:clamp(41px,min(4.5vw,6.7vh),80px);letter-spacing:.16em;line-height:1.16;color:#faedc4;font-weight:500}
+#latin{font:normal clamp(14px,1.95vh,22px)/1.18 "Palatino Linotype","Palatino",Georgia,serif;letter-spacing:.46em;margin:6px -.46em 0 0;text-shadow:0 2px 6px #040704;color:#e1bc75}
+.cinema{margin:clamp(18px,2.7vh,36px) 5px 0}
+.cinema:after,.cinema:before{position:absolute;content:'';inset:-5px;pointer-events:none;border:1px solid #d8ab60a6}
+.cinema:after{inset:-6px;border:3px solid #e1bf79;clip-path:polygon(0 0,18px 0,18px 10px,calc(100% - 18px) 10px,calc(100% - 18px) 0,100% 0,100% 18px,calc(100% - 10px) 18px,calc(100% - 10px) calc(100% - 18px),100% calc(100% - 18px),100% 100%,calc(100% - 18px) 100%,calc(100% - 18px) calc(100% - 10px),18px calc(100% - 10px),18px 100%,0 100%,0 calc(100% - 18px),10px calc(100% - 18px),10px 18px,0 18px)}
+#frame{outline:1px solid #f2ca7485;outline-offset:0}
+#frame:focus-visible{outline:2px solid #ffe1a6}
+#frame svg{background:transparent;filter:drop-shadow(0 1px 2px #021811);opacity:.92}
+#dots{background:radial-gradient(ellipse at bottom,#00160da6,transparent 70%)}
+#dots button{width:26px}
+#dots button:after{height:5px;width:5px}
+#story{font-size:clamp(15px,1.78vh,19px);font-weight:400;line-height:1.8;letter-spacing:.06em;color:#ebe0c9;text-align:left;text-wrap:balance;margin-top:clamp(17px,2.5vh,32px)}
+#begin{position:relative;clip-path:polygon(0 50%,18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%);background:linear-gradient(104deg,#a28148,#f5dfaa 46%,#e1c385 65%,#a6844b);outline:0;font-weight:600;letter-spacing:.24em}
+#begin:before,#begin:after{content:'';position:absolute;inset:4px 19px;border-block:1px solid #59411788;pointer-events:none}
+#begin:after{inset:0;background:radial-gradient(ellipse closest-side,#4d3b21 60%,transparent 78%) 7% center/9px 13px no-repeat,radial-gradient(ellipse closest-side,#4d3b21 60%,transparent 78%) 93% center/9px 13px no-repeat;border:0}
+#begin:focus-visible{filter:brightness(1.25)}
+#begin svg{width:27px;transition:transform .38s}
+#begin:hover svg{transform:translateX(6px) rotate(180deg)}
+.entries button{border-bottom-color:#d3b36624;gap:13px}
+.entries button:after{opacity:0}
+.entries button.active:after,.entries button.lit:after{opacity:.95}
+.entries svg{color:#cda968;width:20px;height:20px;stroke-width:1.5}
+.entries .active svg,.entries .lit svg{color:#ffe6ad}
+.entries em{margin-left:auto;font:italic 13px/1 Georgia,serif;letter-spacing:.03em;opacity:.74}
+.entries button:after{margin:0;width:4px;height:4px}
+.pin b{width:26px;height:26px;border:1px solid #f8da93;background:radial-gradient(ellipse at top left,#375a45,#122d22 77%);box-shadow:0 0 0 1px #45331e,0 2px 4px #3c240ba6;color:#ffe4a0}
+.pin b svg{width:17px;height:17px;stroke-width:1.7}
+.pin span{bottom:41px;font:15px "Noto Serif SC","Songti SC",serif}
+.pin.active b{background:#80281b;outline:1px solid #772718;outline-offset:3px;box-shadow:0 0 0 5px #ffe6ad92}
+.tools{border:0;border-block:1px solid var(--fine);background:linear-gradient(0deg,transparent,#06151278 15% 85%,transparent);box-shadow:none}
+.tools button{color:#f0d9a9}
+.tools button[aria-pressed=true]{background:radial-gradient(ellipse closest-side,#d1a45552,transparent)}
+.tools button svg{stroke-width:1.35}
+#theatre:before{content:'';position:absolute;inset:1px;pointer-events:none;border:1px solid var(--fine)}
+#theatre #big{box-shadow:0 8px 50px #0009}
+#count{font-family:"Palatino Linotype",Georgia,serif}
+@media(min-width:761px) and (max-height:860px){
+.page{gap:clamp(11px,1.65vh,16px)}
+header svg{height:6.6vh}
+.cinema{margin-top:17px}#story{line-height:1.74;margin-top:17px}
+.entries{margin-top:6px}.entries button{height:clamp(32px,4.3vh,38px)}
+#frame img{max-height:23.5vh}
+}
+@media(min-width:761px) and (max-height:696px){
+header svg{height:clamp(30px,7vh,49px)}
+}
+@media(max-width:760px){
+#story{font-size:14px;line-height:1.7;letter-spacing:.025em;margin:0}
+#latin{font-size:11px;letter-spacing:.2em;margin-right:0}
+h1{font-size:clamp(25px,7.2vw,35px);letter-spacing:.08em}
+.cinema{margin:0 5px}
+.page{gap:12px}
+.tools{background:#0f221dce;border-top:0}
+.folio{background:linear-gradient(160deg,#16332be3,#081915ee)}
+.pin b{width:23px;height:23px}
+.pin b svg{width:15px;height:15px}
+.entries button{gap:7px}.entries button:after{display:none}
+.entries em{font-size:11px}
+}
+@media(max-width:760px) and (max-height:680px){
+.page{gap:9px}#story{font-size:13px;line-height:1.55}h1{font-size:23px}
+.pin b{width:20px;height:20px}.pin b svg{width:14px;height:14px}
+}
+@media(orientation:landscape) and (max-height:500px){
+.pin{width:26px;height:26px;left:-13px;top:-13px}.pin b{height:18px;width:18px}.pin b svg{width:13px;height:13px}
+#story{font-size:13px;line-height:1.45}#frame img{max-height:28vh}
+}
+@media(prefers-reduced-motion:no-preference){
+#still.reveal{animation:reveal .58s ease-out}
+@keyframes reveal{from{opacity:.45;transform:scale(1.03)}to{opacity:1;transform:none}}
+#road:not([hidden]) use{animation:route 9s linear infinite}
+@keyframes route{to{stroke-dashoffset:-90}}
+}
+
+.page{grid-template-columns:minmax(0,1fr)}
+@media(min-width:761px){h1,#latin{margin-right:0}h1{padding-left:.16em}#latin{padding-left:.46em}}
+#actions,#nav,.story,.cinema,#next,.gold,.folio{min-width:0}
+#road{stroke-width:8;opacity:.86}
+#road use{stroke-width:4}
+@media(max-width:760px){#story{text-wrap:pretty}.entries em{display:none}.entries button{gap:9px}}
+@media(max-width:360px){#menu,#prev{width:36px}#next{font-size:13px}#next svg{width:15px}#home{width:30%;font-size:13px}}
+
+#language{font-size:14px;letter-spacing:.04em}
+@media(max-width:450px){.tools button{width:10.6%;flex-shrink:0}.tools i{margin:0}}
+@media(max-height:455px) and (min-width:761px){.tools button{height:9.25vh}}
+html:lang(en) h1{font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-size:clamp(30px,min(3vw,5vh),54px);text-transform:uppercase;letter-spacing:.045em;padding-left:.045em}
+html:lang(en) h1[data-place="0"]{font-size:clamp(40px,min(4.5vw,6.9vh),80px);letter-spacing:.145em;padding-left:.145em}
+html:lang(en) #latin{letter-spacing:.24em;font-size:clamp(12px,1.56vh,17px);padding-left:.24em}
+html:lang(en) #story{font-size:clamp(15px,1.91vh,20px);letter-spacing:.012em;line-height:1.53;text-wrap:pretty}
+html:lang(en) .entries button{letter-spacing:.014em;gap:10px}
+html:lang(en) h2,html:lang(en) #begin{font-family:"Palatino Linotype",Palatino,Georgia,serif;text-transform:uppercase;letter-spacing:.16em;font-size:14px}
+html:lang(en) .pin span,html:lang(en) .tools button:after{font:14px Georgia,serif;letter-spacing:.025em}
+html:lang(en) #next,html:lang(en) #home{letter-spacing:.015em;font-size:15px}
+html:lang(en) #caption{letter-spacing:.02em}
+html:lang(en) #help h2{line-height:1.55}
+@media(min-width:761px) and (max-width:1100px){html:lang(en) .entries em{display:none}html:lang(en) .entries button{font-size:15px}html:lang(en) .entries button:after{margin-left:auto}html:lang(en) #story{font-size:15px}}
+@media(min-width:761px) and (max-height:755px){html:lang(en) .page{gap:10px}html:lang(en) .entries button{height:31px}html:lang(en) #story{font-size:15px;line-height:1.38}html:lang(en) .cinema{margin-top:14px}}
+@media(max-width:760px){
+html:lang(en) h1{font-size:clamp(18px,4.5vw,28px);letter-spacing:.018em;padding:0}
+html:lang(en) h1[data-place="0"]{font-size:clamp(24px,7vw,38px);letter-spacing:.08em;padding:0}
+html:lang(en) #latin{font-size:10px;letter-spacing:.13em;padding:0}
+html:lang(en) #story{font-size:14px;line-height:1.42}
+html:lang(en) #begin{font-size:12px;letter-spacing:.095em}
+html:lang(en) #next,html:lang(en) #home{font-size:13px}
+html:lang(en) .entries button{font-size:14px;gap:6px}
+html:lang(en) #theatre section{max-width:55vw}
+}
+@media(max-width:370px){
+html:lang(en) #story{font-size:13px;line-height:1.4}
+html:lang(en) #home,html:lang(en) #next{font-size:12px}
+html:lang(en) #begin{font-size:11px;letter-spacing:.05em}
+html:lang(en) #begin svg{width:17px}
+html:lang(en) .entries{gap:0 4%}
+html:lang(en) .entries button{font-size:13px}
+}
+
+body.stillWorld #road use{animation-play-state:paused}
+@media(max-width:410px){.tools button{width:10.52%;flex-shrink:0}.tools i{margin:0}.tools button:after{display:none}}
+@media(min-width:761px) and (max-height:435px){.tools button{height:9.7vh}.tools i{margin:3px}}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12H20M12 4V20"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12H20"/></symbol>
+<symbol id="fit" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15M8 12L12 8L16 12L12 16Z"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="M1 12Q12 -3 23 12Q12 27 1 12Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+<symbol id="way" viewBox="0 0 24 24"><path d="M5 16C4 9 21 15 19 8M5 16a3 3 0 1 0 .01 0M19 8a3 3 0 1 0 -.01 0" stroke-dasharray="3 2"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="5" r="3"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M9 4h-5v5M15 4h5v5M4 15v5h5M20 15v5h-5M4 4l6 6M20 20l-6 -6M20 4l-6 6M4 20l6 -6"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M14 5L6 12L14 19M6 12H22"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 10h2v7m-2 0h4M12 6V7"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M3 6H5M3 12H5M3 18H5M9 6h12M9 12h12M9 18h12"/></symbol>
+<symbol id="sun" viewBox="-26 -26 52 52">
+<g id="spoke"><path fill="currentColor" stroke="none" d="M0 -25L2.6 -11L0 -9L-2.6 -11Z M4.5 -16L7.5 -18L7.8 -14L4 -10Z"/></g>
+<use href="#spoke" transform="rotate(45)"/><use href="#spoke" transform="rotate(90)"/><use href="#spoke" transform="rotate(135)"/><use href="#spoke" transform="rotate(180)"/><use href="#spoke" transform="rotate(225)"/><use href="#spoke" transform="rotate(270)"/><use href="#spoke" transform="rotate(315)"/><circle r="8"/><circle r="5" fill="currentColor"/>
+</symbol>
+<symbol id="knot" viewBox="0 0 80 80"><path d="M3 78V3H78M8 59V8H59M3 56C3 19 52 32 44 17S15 27 8 8C27 15 2 36 17 44S19 3 56 3M3 68L8 59 3 50M68 3L59 8 50 3"/></symbol>
+<symbol id="crest" viewBox="0 0 300 78">
+<defs>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff0bb"/><stop offset=".52" stop-color="#e4bc75"/><stop offset="1" stop-color="#ac773a"/></linearGradient>
+<g id="steed">
+<path stroke="none" fill="url(#metal)" fill-rule="evenodd" d="M134 68C111 70 92 65 89 53Q87 47 90 38Q85 41 79 41L69 49Q62 52 57 45L56 40L72 23L74 17L69 6L81 13L81 3L87 12Q104 11 119 29Q109 22 101 24Q111 27 115 35Q109 31 104 32C111 40 109 56 134 68ZM74 28L82 24Q81 30 74 28M59 42Q63 36 64 40L60 44ZM88 19C107 21 94 53 119 63C102 54 110 23 88 19ZM97 28Q98 38 87 37Q95 40 97 28"/>
+<path stroke-width="1.85" d="M92 8Q111 9 123 28M113 37C124 59 84 78 66 62C57 53 42 43 30 52S47 76 70 59Q83 49 80 45M86 47C77 69 40 73 39 58S64 55 75 64Q95 78 138 71M108 14L118 18L133 16"/>
+<path stroke="none" fill="currentColor" d="M116 37Q137 64 146 65Q130 68 116 37M51 45Q39 36 14 46Q39 41 51 45M18 56L27 59L18 62L0 59Z"/>
+</g></defs>
+<use href="#steed"/><use href="#steed" transform="translate(300 0)scale(-1 1)"/>
+<use href="#sun" x="119" y="5" width="62" height="62"/><path d="M123 32Q120 53 150 71Q180 53 177 32M150 67L155 72L150 77L145 72Z"/>
+</symbol>
+<symbol id="seal1" viewBox="0 0 24 24"><path d="M12 11C1 3 23 3 12 11C12 -2 27 9 14 12C26 6 23 23 13 14C23 23 1 23 11 14C1 23 -2 6 10 12C-3 9 12 -2 12 11Z"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="seal2" viewBox="0 0 24 24"><path d="M4 21Q12 15 10 10L6 14L2 11L8 5L7 2L12 4L15 2L15 5Q21 8 21 21ZM8 8h1M14 8Q17 12 16 18"/></symbol>
+<symbol id="seal3" viewBox="0 0 24 24"><path d="M3 20V9L6 4L9 9V20H3ZM15 20V9L18 4L21 9V20H15ZM9 9H15M9 16Q12 11 15 16M2 9H10M14 9H22M6 12V14M18 12V14"/></symbol>
+<symbol id="seal4" viewBox="0 0 24 24"><path d="M2 10L5 4H19L22 10Q20 14 17 10Q14 14 12 10Q9 14 7 10Q4 14 2 10ZM5 12V20H19V12M5 16H19M7 10L9 4M17 10L15 4M12 10V4"/></symbol>
+<symbol id="seal5" viewBox="0 0 24 24"><path d="M2 12L12 3L22 12M5 10V20H19V10M10 20V14H14V20M12 8V10M16 6V4H19V9"/></symbol>
+<symbol id="seal6" viewBox="0 0 24 24"><path d="M5 21C-5 13 25 13 14 8L10 6L11 3M18 21C8 14 29 12 16 6L14 5V3M3 9V3M1 6L3 3L5 6"/></symbol>
+<symbol id="seal7" viewBox="0 0 24 24"><path d="M1 12L15 2M23 12L9 2M4 12V19H20V12M8 19V12H16V19M2 21H22M3 12H21M12 8V9"/></symbol>
+<symbol id="seal8" viewBox="0 0 24 24"><path d="M2 8Q4 4 9 7T17 7L21 5M2 13Q4 9 9 12T17 12L21 10M2 18Q4 14 9 17T17 17L21 15"/></symbol>
+</defs></svg>
+<div class="background" aria-hidden="true"></div>
+<div class="border" aria-hidden="true"><svg><use href="#knot"/></svg><svg><use href="#knot"/></svg><svg><use href="#knot"/></svg><svg><use href="#knot"/></svg></div>
+<main>
+<section class="map" aria-label="洛汗王城地图">
+<div id="view" tabindex="0" aria-label="地图可拖动、双击或用滚轮缩放">
+<div id="sheet">
+<img id="paper" src="media/parchment.webp" width="1086" height="1448" draggable="false" alt="埃多拉斯手绘鸟瞰图，城外两排王冢之间的路穿过南门，沿山坡盘旋至金殿。">
+<svg id="road" viewBox="0 0 1086 1448" aria-hidden="true" hidden>
+<path id="trail" d="M356 1421 C399 1356 386 1222 426 1081 Q439 1030 435 970 L435 944 C428 902 481 861 451 809 C373 695 566 699 574 640 C582 589 473 604 497 548 C511 513 684 495 619 465 L625 397"/>
+<use href="#trail"/></svg></div><div id="pins"></div></div>
+<div class="tools" aria-label="地图操作">
+<button data-tip="放大" id="zoomIn"><svg><use href="#plus"/></svg></button>
+<button data-tip="缩小" id="zoomOut"><svg><use href="#minus"/></svg></button>
+<button data-tip="全图" id="fitAll"><svg><use href="#fit"/></svg></button>
+<i></i>
+<button data-tip="御道" id="route" aria-pressed="false"><svg><use href="#way"/></svg></button>
+<button data-tip="地标" id="markers" aria-pressed="true"><svg><use href="#layers"/></svg></button>
+<button data-tip="赏图" id="solo" aria-pressed="false"><svg><use href="#open"/></svg></button>
+<button id="breeze" data-tip="暂停风物"><svg viewBox="0 0 24 24"></svg></button>
+<i></i><button data-tip="图志说明"  id="about"><svg><use href="#info"/></svg></button>
+<button id="language" data-tip="English">EN</button>
+</div></section>
+<section class="folio" aria-label="王城图志">
+<div class="page">
+<header><span></span><svg aria-label="洛汗双马与日轮"><use href="#crest"/></svg><span></span></header>
+<div class="story">
+<div id="title" aria-live="polite"><h1 id="name">埃多拉斯</h1><div id="latin" lang="en">EDORAS</div></div>
+<div class="cinema">
+<button id="frame" aria-label="放大查看正片画面"><img id="still" alt=""><svg><use href="#open"/></svg></button>
+<div id="dots"></div>
+</div>
+<p id="story"></p>
+</div>
+<div id="actions">
+<button class="gold" id="begin">沿御道入城 <svg class="right"><use href="#back"/></svg></button>
+<div id="nav" hidden>
+<button id="prev" aria-label="上一站"><svg><use href="#back"/></svg></button>
+<button id="home">王城全览</button>
+<button id="next" class="gold"><span></span><svg class="right"><use href="#back"/></svg></button>
+</div>
+<button id="menu" aria-label="地标目录"><svg><use href="#list"/></svg></button>
+</div>
+<nav id="index" aria-label="地标目录"><h2><span></span>王城八景<span></span></h2><div class="entries"></div></nav>
+</div></section>
+</main>
+<dialog id="directory"><button class="close" aria-label="关闭目录"><svg><use href="#cross"/></svg></button><h2>王城八景</h2><div class="entries"></div><button class="gold" id="all">王城全览</button></dialog>
+<dialog id="help">
+<button class="close" aria-label="关闭说明"><svg><use href="#cross"/></svg></button>
+<h2>长风过洛汗 · 王城图志</h2>
+<p>点选图徽，也可以直接点画里的金殿、南门或马群。选「沿御道入城」，从王冢开始逐站游览。沿途的虚线标出从城外通往金殿的御道。点开画面，可翻阅《长风过洛汗》的 16 帧选景。</p>
+<p>暂停键可让河水、马旗与炊烟静止，再点一次继续。拖动平移，双指、双击或滚轮缩放。路线键切换御道，眼睛键显隐地标，四角箭头切换赏图。键盘可用 ← → 换站，＋ − 缩放，Home 回到全览，Esc 退出当前视图。</p>
+<p>本图取材于《长风过洛汗》的 Blender 布景。地形、河道和街巷经过艺术化处理，图中方位与比例仅供游览。</p>
+<details><summary>地形与影像来源</summary><div lang="en" id="credits">Sourced from the LINZ Data Service and licensed by Toitū Te Whenua Land Information New Zealand, for re-use under CC BY 4.0.
+
+Environment Canterbury (licensor), Aerial Surveys (producer), Toitū Te Whenua Land Information New Zealand (host and processor).
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+- [Canterbury LiDAR 1m DEM](https://registry.opendata.aws/nz-elevation/) · [Collection metadata](https://nz-elevation.s3.ap-southeast-2.amazonaws.com/canterbury/canterbury_2020-2023/dem_1m/2193/collection.json) · [LINZ national layer](https://data.linz.govt.nz/layer/121859-new-zealand-lidar-1m-dem/). Collection title Canterbury LiDAR 1m DEM (2020–2025). Archive key canterbury_2020-2023. Four 1 m tiles BX18_10000_0202, 0203, 0302, 0303 in the core. For the wider valley, 42 overviews sampled at 8 m. The survey is rotated into the stage coordinate system, resampled, locally widened, graded for buildings and paths, and modified for dramatic relief. Rivers are individually remodelled. The adaptive mesh falls back to GLO-30 for areas beyond the survey.
+- [Canterbury 0.2m Rural Aerial Photos (2024)](https://nz-imagery.s3-ap-southeast-2.amazonaws.com/canterbury/canterbury_2024_0.2m/rgb/2193/collection.json) · [LINZ imagery](https://github.com/linz/imagery/blob/master/docs/usage.md). BX18_5000 grid, rows 04–06 and columns 03–06. Twelve overviews sampled at 3.2 m in EPSG:2193, mosaicked, masked, recoloured and used for tonal variation in the valley.
+- Heights and visual features are transformed for a fictional environment. Unsuitable for navigation, surveying or engineering. No endorsement by the data providers is implied.
+
+## Copernicus
+
+[Copernicus DEM GLO-30](https://registry.opendata.aws/copernicus-dem/) · [Licence](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf)
+
+produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
+
+The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30
+
+The source windows around S44 E170 / E171 were merged, projected and adapted into the distant mountain scenery.
+
+Sky & materials · Poly Haven (CC0)</div></details>
+</dialog>
+<dialog id="theatre" aria-label="长风过洛汗选景">
+<button class="close" aria-label="关闭大图"><svg><use href="#cross"/></svg></button>
+<img id="big" alt="">
+<div><button id="before" aria-label="上一幅"><svg><use href="#back"/></svg></button><section><strong id="caption"></strong><small id="count"></small></section><button id="after" aria-label="下一幅"><svg class="right"><use href="#back"/></svg></button></div>
+</dialog>
+<script>'use strict';
+const frames={"141":"media/141.webp", "35":"media/35.webp", "108":"media/108.webp", "205":"media/205.webp", "287":"media/287.webp", "355":"media/355.webp", "404":"media/404.webp", "489":"media/489.webp", "615":"media/615.webp", "811":"media/811.webp", "916":"media/916.webp", "1040":"media/1040.webp", "1153":"media/1153.webp", "1246":"media/1246.webp", "1325":"media/1325.webp", "1430":"media/1430.webp"};
+const $=id=>document.getElementById(id), every=s=>Array.from(document.querySelectorAll(s));
+const root=document.body, view=$('view'), sheet=$('sheet'), pins=$('pins'), theatre=$('theatre'), menu=$('directory');
+root.style.setProperty('--mountains','url("'+frames[35]+'")');
+const atlas=[
+['埃多拉斯','Edoras',543,724,'雪峰下，白花开遍了王冢。沿着两列草丘之间的小路进城，抬头就能望见金殿上的双马。',[[141,'白花与王城'],[35,'破晓'],[1430,'暮色中的埃多拉斯']]],
+['王冢','Barrowfield',277,1206,'最先迎接来客的是一片低低的白花。风把花茎压弯，露出草丘上排成两列的石碑。',[[108,'冢前白花']]],
+['城外牧场','Horse Pasture',158,1010,'城墙还在阴影里，马背上已经有了阳光。沿着木栏往东走，门楼上那对白马就露了出来。',[[205,'晨牧']]],
+['南门','South Gate',433,1005,'两座木塔分守路口，绿色旗面在风里翻卷。站在门下抬头，能从层层茅顶之间望见山上的金殿。',[[287,'白马旗下']]],
+['早市','Market',389,683,'布棚把晨光切成窄窄的几道，照亮了摊前的果子。鸡群从脚边穿过，沿街往上，叫卖声渐渐远了。',[[355,'街市初开']]],
+['西坡民居','West Quarter',266,392,'坡上的屋子错开一层又一层。站在上一家的石基旁，伸手几乎就能碰到下一家的茅檐。',[[404,'炊烟'],[1325,'最后一缕斜阳']]],
+['御道','The King’s Way',549,524,'绕过最后一道弯，木屋退到身后。一段石阶接住了山路，尽头是两匹背向而立的金马。',[[489,'山巅石阶'],[615,'门前的火盆']]],
+['金殿','Meduseld',635,236,'推开殿门，风声轻了。炉火映着两列雕花木柱，越过长席，正对面是金色日轮下的王座。',[[811,'金殿正面'],[916,'长厅炉火'],[1040,'木马与火光'],[1153,'日轮下的王座']]],
+['河谷','Snowbourn',958,748,'从殿前回望，河水在谷底分成许多股细流。近处的白马旗迎风展开，旗尾指向来时的路。',[[1246,'河谷长风']]]
+].map(([name,en,x,y,desc,photos],i)=>({name,en,x,y,desc,photos,i}));
+const gallery=atlas.flatMap(p=>p.photos.map(([f,cap],j)=>({f,cap,j,p})));
+const numbered=n=>String(n).padStart(2,'0');
+let english=false;let current=0, slide=0, picture=0, solo=false, showPins=true, road=false;
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let w,h,unit,camera={x:543,y:724,z:1},tick=0;
+const clamp=(x,min,max)=>Math.max(min,Math.min(x,max));
+const button=(host,label,body,fn)=>{
+ const el=document.createElement('button');
+ el.setAttribute('aria-label',label);el.innerHTML=body;el.onclick=fn;host.append(el);return el;
+};
+every('.tools button').forEach(b=>b.setAttribute('aria-label',b.dataset.tip));
+function light(p,on){
+ [p.pin,...p.entries].forEach(e=>e.classList.toggle('lit',on));
+}
+for (const p of atlas.slice(1)){
+ const go=()=>select(p.i);
+ const emblem='<svg aria-hidden="true"><use href="#seal'+p.i+'"/></svg>';
+ p.pin=button(pins,'地图 · '+p.name,'<b>'+emblem+'</b><span>'+p.name+'</span>',go);
+ p.pin.className='pin';
+ p.entries=every('.entries').map(el=>button(el,'前往'+p.name,emblem+p.name+'<em>'+numbered(p.i)+'</em>',go));
+ for (let b of [p.pin,...p.entries]){
+  b.onmouseenter=()=>{if(matchMedia('(hover:hover)').matches)light(p,true)};b.onmouseleave=()=>light(p,false);
+ }
+}
+function bounds(c){
+ const z=clamp(c.z,1,5), s=unit*z;
+ const gap=Math.min(22,(z-1)*75);
+ const dx=Math.max(0,543-(w*.5-gap)/s),dy=Math.max(0,724-(h*.5-gap)/s);
+ return {x:clamp(c.x,543-dx,543+dx),y:clamp(c.y,724-dy,724+dy),z};
+}
+function draw(c){
+ camera=bounds(c);
+ const {x,y,z}=camera,s=unit*z,left=w/2-x*s,top=h/2-y*s;
+ sheet.style.width=(1086*s)+'px';sheet.style.height=(1448*s)+'px';
+ sheet.style.transform='translate3d('+Math.round(left)+'px,'+Math.round(top)+'px,0)';
+ for (let p of atlas.slice(1)){
+  let px=left+p.x*s,py=top+p.y*s;
+  p.pin.style.transform='translate3d('+px+'px,'+py+'px,0)';
+  p.pin.hidden=px<0||py<0||px>w||py>h;
+ }
+ $('zoomOut').disabled=z<=1.0001;$('zoomIn').disabled=z>=4.999;
+}
+function move(c,ms=440){
+ cancelAnimationFrame(tick);
+ const start=performance.now(),a=camera,b=bounds(c);
+ if(!ms||motion.matches){draw(b);return}
+ function step(now){
+  const t=clamp((now-start)/ms,0,1),r=1-(1-t)**3;
+  draw({x:a.x+(b.x-a.x)*r,y:a.y+(b.y-a.y)*r,z:a.z+(b.z-a.z)*r});
+  if(t<1)tick=requestAnimationFrame(step)
+ }
+ tick=requestAnimationFrame(step)
+}
+function layout(){
+ w=view.clientWidth;h=view.clientHeight;
+ const small=matchMedia('(max-width:760px)').matches;
+ const gutter=small?9:Math.max(18,h*.032);
+ unit=Math.max(.01,Math.min((w-gutter*2)/1086,(h-gutter*2)/1448));
+ move(camera,0)
+}
+function zoom(z,px=w/2,py=h/2,ms=220){
+ z=clamp(z,1,5);
+ const d=(1/camera.z-1/z)/unit;
+ move({x:camera.x+(px-w/2)*d,y:camera.y+(py-h/2)*d,z},ms);
+}
+function reset(){move({x:543,y:724,z:1})}
+function layers(){
+ pins.hidden=!showPins;$('road').toggleAttribute('hidden',!road);
+ for(const [name,on] of [['route',road],['markers',showPins],['solo',solo]])$(name).setAttribute('aria-pressed',String(on));
+}
+function focusMap(){
+ solo=!solo;root.classList.toggle('solo',solo);layers();layout();
+ $('solo').dataset.tip=english?(solo?'Exit art view':'Art view'):(solo?'退出赏图':'赏图');$('solo').setAttribute('aria-label',$('solo').dataset.tip);
+}
+$('solo').onclick=focusMap;
+$('route').onclick=()=>{if(solo)focusMap();road=!road;layers()};
+$('markers').onclick=()=>{if(solo){focusMap();showPins=true}else showPins=!showPins;layers()};
+$('fitAll').onclick=reset;
+$('zoomIn').onclick=()=>zoom(camera.z*1.42);
+$('zoomOut').onclick=()=>zoom(camera.z/1.42);
+$('about').onclick=()=>$('help').showModal();
+$('menu').onclick=()=>menu.showModal();
+$('all').onclick=$('home').onclick=()=>select(0);
+$('begin').onclick=()=>select(1,true);
+$('prev').onclick=()=>select(Math.max(0,current-1));
+$('next').onclick=()=>select((current+1)%atlas.length);
+function frameAt(n){
+ slide=n;
+ const [f,cap]=atlas[current].photos[n];
+ $('still').classList.remove('reveal');
+ void $('still').offsetWidth;
+ $('still').src=frames[f];$('still').classList.add('reveal');$('still').alt=cap;
+ every('#dots button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n)));
+}
+function select(i,tour=false){
+ if(menu.open)menu.close();
+ if(solo)focusMap();
+ current=i;const p=atlas[i];
+ if(tour)road=true;else if(!i)road=false;
+ showPins=true;layers();
+ for (const q of atlas.slice(1)){
+  light(q,false);
+  for(const b of [q.pin,...q.entries]){
+   b.classList.toggle('active',i===q.i);b.setAttribute('aria-pressed',String(i===q.i))
+  }
+ }
+ $('name').textContent=p.name;$('name').dataset.place=i;$('latin').textContent=english?chapters[i][0]:p.en;$('story').textContent=p.desc;
+ $('dots').replaceChildren();
+ if(p.photos.length>1)p.photos.forEach((a,j)=>button($('dots'),a[1],'',()=>frameAt(j)));
+ $('dots').hidden=p.photos.length<2;
+ frameAt(0);
+ $('begin').hidden=!!i;$('nav').hidden=!i;
+ $('next').querySelector('span').textContent=english?(i===8?'Return':atlas[i+1].name):(i===8?'回到全览':'去'+atlas[i+1].name);
+ document.querySelector('.folio').scrollTop=0;
+ layout();
+ move({x:i===2?235:p.x,y:i===7?360:i===3?933:p.y,z:i?2.18:1},i?620:460);
+}
+function showPhoto(n){
+ picture=(n+gallery.length)%gallery.length;
+ const {p,f,cap}=gallery[picture];
+ $('big').src=frames[f];$('big').alt=cap;
+ $('caption').textContent=p.name+' · '+cap;
+ $('count').textContent=numbered(picture+1)+' / '+gallery.length+(english?'  ·  Frame '+f:'　 · 　第 '+f+' 帧');
+}
+$('frame').onclick=()=>{
+ showPhoto(gallery.findIndex(a=>a.p.i===current&&a.j===slide));
+ theatre.showModal();
+};
+$('before').onclick=()=>showPhoto(picture-1);
+$('after').onclick=()=>showPhoto(picture+1);
+let swipeX;
+$('big').ontouchstart=e=>{swipeX=e.touches.length===1?e.touches[0].clientX:null};
+$('big').ontouchend=e=>{
+ if(swipeX===null)return;
+ const dx=e.changedTouches[0].clientX-swipeX;
+ if(Math.abs(dx)>42)showPhoto(picture-Math.sign(dx));swipeX=null;
+};
+every('dialog').forEach(d=>{
+ d.querySelector('.close').onclick=()=>d.close();
+ d.onclick=e=>{if(e.target===d)d.close()};
+});
+const pointers=new Map();
+const local=e=>{const r=view.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
+function gesture(){
+ const [a,b]=pointers.values();if(!b)return {...a,d:0};
+ return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)};
+}
+let origin,base,dragging=false,ignoreClick=false;
+function startMotion(){origin=gesture();base=camera}
+view.addEventListener('pointerdown',e=>{
+ if(e.button!==0)return;
+ cancelAnimationFrame(tick);
+ if(!pointers.size){dragging=false;ignoreClick=false}
+ (e.target.closest('.pin')||view).setPointerCapture(e.pointerId);pointers.set(e.pointerId,local(e));startMotion();
+ if(pointers.size>1)dragging=ignoreClick=true;
+});
+view.addEventListener('pointermove',e=>{
+ if(!pointers.has(e.pointerId))return;
+ pointers.set(e.pointerId,local(e));
+ const cur=gesture();
+ if(!dragging&&Math.hypot(cur.x-origin.x,cur.y-origin.y)<5)return;
+ dragging=ignoreClick=true;
+ view.classList.add('drag');
+ const z=origin.d?clamp(base.z*cur.d/origin.d,1,5):base.z;
+ draw({x:base.x+((origin.x-w/2)/base.z-(cur.x-w/2)/z)/unit,y:base.y+((origin.y-h/2)/base.z-(cur.y-h/2)/z)/unit,z})
+});
+function release(e){
+ if(!pointers.delete(e.pointerId))return;
+ if(pointers.size)startMotion();else view.classList.remove('drag');
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])view.addEventListener(type,release);
+view.addEventListener('click',e=>{if(ignoreClick&&e.detail){e.stopPropagation();e.preventDefault()}},true);
+view.ondblclick=e=>{
+ if(e.target.closest('button')||ignoreClick)return;
+ const p=local(e);camera.z>2.75?reset():zoom(camera.z*1.95,p.x,p.y,320)
+};
+view.addEventListener('wheel',e=>{
+ e.preventDefault();const p=local(e);
+ zoom(camera.z*Math.exp(-clamp(e.deltaY*(e.deltaMode?18:1),-195,195)*.002),p.x,p.y,0)
+},{passive:false});
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ const k=e.key;
+ if(theatre.open){if(k==='ArrowLeft'||k==='ArrowRight')showPhoto(picture+(k==='ArrowLeft'?-1:1));return}
+ if(document.querySelector('dialog[open]'))return;
+ if(k==='Escape'){if(solo)focusMap();else select(0)}
+ else if(k==='Home')select(0);
+ else if(k==='+'||k==='=')$('zoomIn').click();
+ else if(k==='-')$('zoomOut').click();
+ else if(!solo&&['ArrowRight','ArrowLeft'].includes(k))select((current+(k==='ArrowRight'?1:8))%9);
+ else return;
+ e.preventDefault()
+});
+layout();select(0);new ResizeObserver(()=>{if(w!==view.clientWidth||h!==view.clientHeight)layout()}).observe(view);
+
+// The illustrated details are selectable as well as the seals.
+const regions=[
+ [7,640,356,121,91],[7,859,359,90,32],[3,434,927,76,72],[3,275,952,91,28],
+ [2,244,1044,105,45],[1,208,1141,90,31],[1,400,1212,130,190],
+ [4,469,655,98,55],[5,320,445,100,96],[6,562,529,91,47],
+ [8,972,865,65,90],[8,1009,611,60,164],[8,925,797,49,77],[8,808,1070,55,70]
+];
+function under(e){
+ if(solo||!showPins||e.target.closest('button'))return null;
+ const {x,y}=local(e),s=unit*camera.z;
+ const a=(x-w/2)/s+camera.x,b=(y-h/2)/s+camera.y;
+ const r=regions.find(([,cx,cy,rx,ry])=>((a-cx)/rx)**2+((b-cy)/ry)**2<=1);
+ return r?atlas[r[0]]:null
+}
+let underMouse=null;
+function pointAt(p){
+ if(p===underMouse)return;
+ if(underMouse)light(underMouse,false);
+ if(p)light(p,true);
+ underMouse=p;
+ view.style.cursor=p?'pointer':''
+}
+view.addEventListener('pointermove',e=>{
+ if(e.pointerType==='mouse')pointAt(e.buttons?null:under(e))
+});
+view.addEventListener('pointerleave',()=>pointAt(null));
+view.addEventListener('click',e=>{
+ if(ignoreClick||e.detail>1)return;
+ const p=under(e);if(!p)return;
+ pointAt(null);select(p.i)
+});
+window.addEventListener('blur',()=>pointAt(null));
+
+// Wind, water and hearths. All positions are in the original ink drawing's coordinates.
+(()=>{
+const {sin,cos,PI,min,max,abs,sqrt}=Math, tau=2*PI;
+const breeze=$('breeze'), paper=$('paper'), art=$('sheet'), flow=$('road');
+const layers=[];
+let seed=2311;
+const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+function plane(x,y,w,h,d=1.5){
+ const c=document.createElement('canvas');
+ c.width=Math.round(w*d);c.height=Math.round(h*d);
+ c.style.cssText='position:absolute;pointer-events:none;left:'+x/10.86+'%;top:'+y/14.48+'%;width:'+w/10.86+'%;height:'+h/14.48+'%';
+ c.setAttribute('aria-hidden','true');art.insertBefore(c,flow);
+ const g=c.getContext('2d');g.setTransform(c.width/w,0,0,c.height/h,-x*c.width/w,-y*c.height/h);
+ g.lineCap='round';g.lineJoin='round';
+ const item={x,y,w,h,g,paint:null};
+ if(d>1.4){
+   const out=c.cloneNode(false);
+   c.replaceWith(out);item.visible=out.getContext('2d');
+ }layers.push(item);return item
+}
+function line(g,points,color,width,fade=1,fill=false){
+ g.beginPath();for(const [x,y] of points)g.lineTo(x,y);
+ g.globalAlpha=fade;
+ if(fill){g.fillStyle=color;g.closePath();g.fill()}
+ else {g.lineWidth=width;g.strokeStyle=color;g.stroke()}
+ g.globalAlpha=1
+}
+const mix=(a,b,t)=>a+(b-a)*t;
+const sat=x=>max(0,min(1,x));
+function smooth(a,b,c,d,t){
+ return b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)))
+}
+function spline(v,spacing=1){
+ const pts=[];let len=0,step=0,last=v[0];
+ for(let n=0;n<v.length-1;n++){
+  const a=v[max(0,n-1)],b=v[n],c=v[n+1],d=v[min(n+2,v.length-1)];
+  const count=Math.ceil(Math.hypot(b[0]-c[0],b[1]-c[1])*1.5);
+  for(let k=0;k<count;k++){
+   const p=b.map((z,i)=>smooth(a[i],z,c[i],d[i],k/count));
+   len+=Math.hypot(p[0]-last[0],p[1]-last[1]);last=p;
+   if(len>=step){pts.push(p);step+=spacing}
+  }
+ }
+ return pts
+}
+const wind=t=>.85+.19*sin(t*1.18)+.14*sin(t*.71+1.34)+.09*sin(t*2.05+.6);
+// Snowbourn. The third coordinate follows the half-width of the river, measured normal to the banks.
+function water(){
+ const knots=[[1059,264,2],[1041,281,5],[1028,295,6],[1020,312,6],[1000,330,7],[989,350,8],[1002,370,7],[1025,389,7],[1030,404,8],[1023,420,8],[1004,440,8],[995,461,10],[1003,481,9],[1024,502,9],[1038,523,9],[1040,541,10],[1031,561,10],[1018,580,9],[1015,598,9],[1022,622,7],[1040,647,7],[1051,671,7],[1048,697,7],[1036,719,8],[1016,737,10],[991,752,11],[980,773,8],[976,797,7],[963,816,7],[938,840,7],[918,860,7],[891,883,9],[877,903,11],[875,921,11],[886,941,10],[909,965,10],[910,982,11],[899,999,11],[874,1018,11],[832,1041,12],[804,1061,12],[791,1085,11],[787,1110,9],[780,1129,7],[762,1147,6],[739,1156,4],[709,1165,2],[688,1176,0]];
+ const spine=spline(knots);const n=spine.length;
+ for(let k=0;k<n;k++){
+  const a=spine[max(0,k-4)],b=spine[min(n-1,k+4)];
+  const len=Math.hypot(a[0]-b[0],a[1]-b[1]);
+  spine[k].push((a[1]-b[1])/len,(b[0]-a[0])/len)
+ }
+ const drops=Array.from({length:115},(_,i)=>({
+  s:n*(i+random())/115,u:random()*1.65-.825,v:random(),l:7+random()*23,
+  phase:tau*random(),deep:i%4===0
+ }));
+ const tile=plane(679,255,389,929,1.24);
+ const tint=document.createElement('canvas');tint.width=tile.g.canvas.width;tint.height=tile.g.canvas.height;
+ const m=tint.getContext('2d');m.setTransform(tile.g.getTransform());
+ const bank=sign=>spine.map(([x,y,b,nx,ny])=>[x+nx*b*sign,y+ny*b*sign]);
+ line(m,bank(1).concat(bank(-1).reverse()),'#497981',0,.38,true);
+ for(const u of [-.85,-.44,.3,.78])line(m,bank(u),'#4b6769',.7,.43);
+ tile.paint=(g,t)=>{
+  g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(tint,0,0);g.restore();
+  for(const d of drops){
+   const speed=(31+17*d.v)*(1-.32*abs(d.u));
+   const start=(d.s+speed*t)%n;
+   const wave=.56+.44*sin(t*2.4+d.phase+start*.02);
+   const alpha=sin(PI*min(1,start/45,(n-start)/42)*.5)*(.32+.57*wave);
+   const trail=[];
+   for(let j=0;j<=10;j++){
+    const a=start+j*d.l/10,k=Math.floor(a);
+    if(k+1>=n)break;
+    const [x,y,b,nx,ny]=spine[k],p=spine[k+1];
+    const off=b*(d.u+.105*sin(a*.072-t*1.9+d.phase)+.043*sin(a*.16-t*2.7));
+    trail.push([mix(x,p[0],a-k)+nx*off,mix(y,p[1],a-k)+ny*off])
+   }
+   if(trail.length<2)continue;
+   line(g,trail,d.deep?'#284c58':'#ecf1dd',d.deep?1.55:1.1+d.v*.98,alpha*.80);
+   if(!d.deep&&wave>.55)line(g,trail.slice(4,8),'#fff6d1',2.2,alpha*.77)
+  }
+ }
+}
+// Warm soot, pale vapour, then a fine ink curl. Each turn carries the wind from its time of emission.
+function chimney(x,y,height,drift,seed,amount){
+ const tile=plane(x-28,y-height-27,drift+70,height+31,1.8);
+ const puff=document.createElement('canvas');puff.width=puff.height=80;
+ const brush=puff.getContext('2d');
+ const gradient=brush.createRadialGradient(40,40,2,40,40,39);
+ gradient.addColorStop(0,'#fff9ea');gradient.addColorStop(.44,'#fff6e4c8');gradient.addColorStop(.78,'#f2eadd54');gradient.addColorStop(1,'#cbbfb000');
+ brush.fillStyle=gradient;brush.fillRect(0,0,80,80);
+ function parcel(u,t){
+  const born=t-u*4.6, gust=wind(born+seed*.2);
+  const swirl=2.9*born+u*3.2+seed;
+  const width=(1+u*13)*height/75;
+  return [x+u*drift*(.42+.63*gust)+width*(.71*sin(swirl)+.31*cos(4*born+seed)),
+   y-u*height+width*(.58*cos(swirl)-.25*sin(swirl*2)),width,swirl]
+ }
+ tile.paint=(g,t)=>{
+  g.save();g.beginPath();g.rect(x-27,y-height-25,drift+66,height+25);g.clip();
+  for(let i=0;i<45;i++){
+   const u=(i/45+t/4.6+seed)%1,[px,py,r,a]=parcel(u,t);
+   const rad=(2.8+1.23*r)*(.91+.14*cos(a*1.3));
+   g.globalAlpha=amount*(.22+.105*sin(a*.92+seed))*Math.pow(1-u,.68);
+   g.drawImage(puff,px-rad,py-rad,2*rad,2*rad);
+  }
+  for(let j=0;j<4;j++){
+   for(let side of [-1,1]){
+    const pts=[];const v=(j/4+t/4.6+seed)%1;
+    for(let i=0;i<24;i++){
+     const u=v+i/112;if(u>1)break;
+     const [a,b,r,f]=parcel(u,t);
+     pts.push([a+side*(r*.57+1.2)+.09*r*cos(f*2),b])
+    }
+    const a=amount*(1-v)**1.42*min(1,v*18);
+    line(g,pts,side<0?'#64523f':'#fff9ea',side<0?.82:1.1,a*(side<0?.48:.85))
+   }
+  }
+  g.restore()
+ }
+}
+function hearths(){
+ [[289,273,75,31,1.4,.91],[278,402,70,25,2.1,1.12],[280,687,66,24,3.3,1.29],
+  [574,828,70,29,2.4,1.24],
+  [354,445,57,18,1.27,1.28]
+ ].forEach(d=>chimney(...d))
+}
+
+// Lines of the embroidery in material coordinates. Sampling the Beziers once also
+// lets the very small embroideries use the same shape as the large swallowtail.
+function pattern(data,step=4){
+ const curve=document.createElementNS('http://www.w3.org/2000/svg','path');
+ curve.setAttribute('d',data);
+ const len=curve.getTotalLength(),n=Math.ceil(len/step);
+ return Array.from({length:n+1},(_,i)=>{
+  const p=curve.getPointAtLength(len*i/n);
+  return [p.x,p.y]
+ })
+}
+const edging=pattern('M199 226 C264 218 302 187 390 246 Q453 299 563 288 C693 276 663 369 793 372 C927 370 894 469 967 481 C897 489 927 423 836 440 C788 449 788 489 720 505 C748 528 831 502 866 591 Q884 649 951 638 Q905 677 866 642 C838 573 777 597 716 651 C638 704 575 610 481 663 C375 732 368 609 189 719 Q231 619 206 495 Q249 365 199 226 Z');
+const pony=[
+ 'M416 461 Q393 409 353 422 C312 432 317 490 262 465 C273 509 323 481 342 458 Q301 506 262 487 C307 541 348 464 371 456 Q341 477 331 509 C369 497 365 437 414 465Z',
+ 'M622 380 Q592 348 566 360 Q592 362 598 373 Q562 360 540 376 L571 378 Q546 391 515 389 Q528 402 556 397 Q527 421 499 416 Q513 437 549 416 Q520 442 496 435 Q506 454 543 434 L508 455 Q527 467 562 442 L601 382Z',
+ 'M392 516 Q367 544 354 550 Q331 590 312 598 L305 612 Q326 616 358 574 Q366 561 388 562 Q421 565 460 535 L471 513Z',
+ 'M578 515 L643 511 Q673 551 686 572 L682 585 L672 580 L653 547 L638 535 L595 547Z',
+ 'M383 518 C388 457 421 438 468 453 C513 471 538 468 556 427 Q568 391 614 378 L614 346 L630 365 L648 350 L641 381 Q650 385 652 401 L680 435 Q679 452 657 451 L638 435 L610 426 C613 461 628 496 599 524 L640 530 Q664 551 633 586 L605 597 L606 587 Q631 580 633 562 L622 548 L579 558 Q563 561 552 550 C515 567 469 532 451 531 Q424 558 372 547 Q350 542 339 555 L282 603 L271 598 L282 574 Q306 574 338 524 L368 524Z'
+].map(d=>pattern(d,3));
+const marks=['M645 403 Q625 387 640 405 Z','M665 434L669 440','M614 394Q597 416 612 430','M622 382Q645 382 646 373','M578 459Q586 470 581 474','M544 525Q547 543 556 551','M450 531Q474 508 478 506','M393 520L393 514','M420 478L411 483','M599 524L586 515','M656 440L665 445','M292 582L285 576','M624 588L620 583','M314 605L319 608'].map(d=>pattern(d,1.6));
+function charger(g,project,small){
+ for(const outline of pony){
+  const pts=outline.map(project);
+  if(!small)line(g,pts,'#321c10',1.34,.83);
+  line(g,pts,'#fff2d3',0,1,true)
+ }
+ if(!small)marks.forEach((st,i)=>line(g,st.map(project),'#743e21',i===0?.92:.62,i>5?.66:.88,i===0));
+}
+// Model a thin cloth in 3D. The transverse wave travels along the warp.
+// Integrating the remaining longitudinal component holds the fabric length
+// constant while the folds turn towards the viewer, even during gusts.
+function banner(){
+ const tile=plane(63,1178,230,177,2.4);
+ const cloth=document.createElement('canvas');
+ cloth.width=tile.g.canvas.width;cloth.height=tile.g.canvas.height;
+ const q=cloth.getContext('2d');q.setTransform(tile.g.getTransform());
+ const green='#354124',ink='#402410';
+ const local=([x,y])=>[18+x*.25,1150+y*.25];
+ const base=edging.map(local);
+ // Continue the parchment behind the free tails. Keep the staff and its ties fixed.
+ q.save();q.beginPath();for(const p of base)q.lineTo(...p);q.closePath();
+ const linen=document.createElement('canvas');linen.width=112;linen.height=102;
+ const l=linen.getContext('2d');
+ for(let i=0;i<2;i++)for(let j=0;j<2;j++){
+  l.save();l.translate(i*112,j*102);l.scale(i?-1:1,j?-1:1);
+  l.drawImage(paper,91,1340,56,51,0,0,56,51);l.restore()
+ }
+ q.fillStyle=q.strokeStyle=q.createPattern(linen,'repeat');q.lineWidth=4;q.lineJoin='round';q.stroke();q.fill();q.restore();
+ q.save();q.beginPath();q.rect(72,1187,196,155);q.clip();
+ q.beginPath();for(const p of base)q.lineTo(...p);q.closePath();
+ q.strokeStyle=q.createPattern(linen,'repeat');q.lineJoin='round';q.lineWidth=13;q.stroke();q.restore();
+ const fiber=[];
+ for(let i=0;i<920;i++)fiber.push([192+random()*775,195+random()*525,1+random()*13,random()]);
+ const xx=new Float32Array(121),yy=new Float32Array(121),zz=new Float32Array(121),angle=new Float32Array(121);
+ tile.paint=(g,t)=>{
+  g.save();g.resetTransform();g.drawImage(cloth,0,0);g.restore();
+  let length=0;
+  for(let i=0;i<=120;i++){
+   const u=i/120,phase=t*2.86-9.3*u+.38*sin(t*.97),a=wind(t-u*1.02);
+   yy[i]=u*(9.4*a*sin(phase)+4*sin(1.83*phase+.53*t)+5.6*cos(t*1.56-4.1*u));
+   zz[i]=u*(15*a*cos(phase-.4)+3.9*sin(2.07*phase)+4*cos(7.1*u-1.52*t));
+   if(i){
+    const dy=yy[i]-yy[i-1],dz=zz[i]-zz[i-1];
+    length+=sqrt(max(.24,1.72**2-dy*dy-dz*dz));
+    angle[i]=.65*dz
+   }
+   xx[i]=length
+  }
+  function project([a,b]){
+   const index=clamp((a-203)/765*120,0,119.99),k=index|0,f=index-k;
+   const u=index/120,v=(b-470)/460;
+   const fold=mix(zz[k],zz[k+1],f);
+   return [68.75+min(0,(a-203)*.25)+mix(xx[k],xx[k+1],f)+v*fold*.26,
+    1150+b/4+mix(yy[k],yy[k+1],f)+v*u*6.5*sin(10*u-3.18*t)+.052*fold]
+  }
+  const rim=edging.map(project);
+  g.save();g.beginPath();for(const p of rim)g.lineTo(...p);g.closePath();
+  g.fillStyle=green;g.fill();g.clip();
+  charger(g,project,false);
+  const sh=g.createLinearGradient(68,1250,68+length,1263);
+  for(let i=0;i<=120;i+=2){
+   const u=i/120;
+   const c=angle[i]*.83+.31*cos(13*u-2.1*t)+.24*sin(24*u-2.8*t);
+   sh.addColorStop(u,c>0?'rgba(242,191,89,'+min(.29,c*.24)+')':'rgba(8,13,10,'+min(.46,-c*.52)+')')
+  }
+  g.fillStyle=sh;g.fillRect(63,1178,230,177);
+  for(let j=0;j<2;j++){
+   g.beginPath();
+   for(let i=j;i<fiber.length;i+=2){
+    const [a,b,len,f]=fiber[i];g.moveTo(...project([a,b]));g.lineTo(...project([a+len,b+(f-.48)*len*.68]))
+   }
+   g.lineWidth=.55;g.strokeStyle=j?'#f7c87c22':'#160e0735';g.stroke()
+  }
+  line(g,rim,ink,11);line(g,rim,'#dea342',8.5);line(g,rim,'#ffdb75',5.1);
+  g.restore();
+  line(g,rim,'#321b0c',1.45)
+ }
+}
+// Small rectangular standards hang from a cross-bar. The top remains fixed.
+function hanging(cx,y,sign,id,gate){
+ const tile=plane(cx-23,y-1,46,54,2.6);
+ const height=gate?40:44, width=gate?19.8:19;
+ tile.paint=(g,t)=>{
+  const a=2.56*t+id*1.36, gust=wind(t-id*.16);
+  if(!gate){
+   g.save();
+   g.beginPath();
+   g.moveTo(cx-sign*6,y+22);g.lineTo(cx+sign*11,y+22);
+   g.lineTo(cx+sign*11,y+44);g.lineTo(cx+sign*6,y+43);
+   g.lineTo(cx+sign*2,y+33);g.lineTo(cx-sign*6,y+29);g.clip();
+   g.translate(cx-12,y+22);g.drawImage(paper,102,1350,25,25,0,0,25,25);
+   g.restore();
+  }
+  function p(u,v){
+   const f=v*v, shift=f*(gust*3.1*sin(a-3*v)+1.8*cos(2*a-2*v+u)+1.1);
+   return [cx+sign*(u-.5)*width+shift,y+v*height+(gate?0:(u-.5)*1.8)+v*(.94*sin(6*u+a)+1.2*cos(2.1*a-4*v))]
+  }
+  const border=[p(0,0),p(1,0)];
+  for(let k=1;k<=16;k++)border.push(p(1,k/16));
+  for(let k=15;k>=0;k--){
+   const u=k/16; border.push(p(u,gate?1-.26*(1-abs(2*u-1)):.63+.37*u**4))
+  }
+  for(let k=9;k>=0;k--)border.push(p(0,k/16*(gate?1:.63)));
+  line(g,border,'#362513',2.3);line(g,border,'#223521',0,1,true);
+  g.save();g.beginPath();border.forEach(z=>g.lineTo(...z));g.closePath();g.clip();
+  const crease=g.createLinearGradient(cx-10,y+13,cx+10,y+11);
+  for(let k=0;k<=12;k++){
+   const c=sin(k*.74-a)*.2;
+   crease.addColorStop(k/12,c>0?'rgba(250,211,96,'+c+')':'rgba(8,16,7,'+(-1.8*c)+')')
+  }
+  g.fillStyle=crease;g.fillRect(cx-20,y,40,48);
+  charger(g,([x,b])=>p(.51-(x-477)/527,.33+(b-463)/828),true);
+  g.restore();line(g,border,'#dea844',.96,.96)
+ }
+}
+
+let running=!motion.matches,choice=false,clock=.76,handle=0,last=0,ready=false;
+const playIcon='<path d="M6 4L20 12L6 20Z" fill="currentColor" stroke-width="1"/>',
+pauseIcon='<path d="M8 5V19M16 5V19" stroke-width="3.2"/>';
+function paint(t,all=false){
+ const s=camera.z*unit,hw=w/(2*s),hh=h/(2*s);
+ for(const l of layers){
+  if(!all&&(camera.x+hw<l.x||camera.y+hh<l.y||camera.x-hw>l.x+l.w||camera.y-hh>l.y+l.h))continue;
+  l.g.clearRect(l.x-1,l.y-1,l.w+2,l.h+2);
+  l.paint(l.g,t);
+  if(l.visible){
+   const src=l.g.canvas,canvas=l.visible.canvas;
+   const r=min(src.width/l.w,Math.ceil(camera.z*unit*(window.devicePixelRatio||1)*6)/6);
+   const ww=Math.round(r*l.w),hh=Math.round(r*l.h);
+   if(canvas.width!==ww||canvas.height!==hh){canvas.width=ww;canvas.height=hh}
+   l.visible.globalCompositeOperation='copy';
+   l.visible.imageSmoothingQuality='medium';
+   l.visible.drawImage(src,0,0,ww,hh)
+  }
+ }
+}
+function run(now){
+ if(!running||document.hidden||!ready)return;
+ if(!last||now-last>=37){
+  clock+=last?min(.085,(now-last)*.001):0;last=now;
+  paint(clock)
+ }
+ handle=requestAnimationFrame(run)
+}
+let hold;
+window.addEventListener('resize',()=>{if(ready&&!running)paint(clock,true)});
+view.addEventListener('wheel',()=>{if(!running&&ready){clearTimeout(hold);hold=setTimeout(()=>paint(clock,true),120)}});
+new ResizeObserver(()=>{if(!running&&ready){clearTimeout(hold);hold=setTimeout(()=>paint(clock,true),100)}}).observe(art);
+function sync(){
+ cancelAnimationFrame(handle);last=0;
+ breeze.dataset.tip=english?(running?'Pause animation':'Play animation'):(running?'暂停风物':'开启风物');
+ breeze.setAttribute('aria-label',breeze.dataset.tip);
+ breeze.querySelector('svg').innerHTML=running?pauseIcon:playIcon;
+ document.body.classList.toggle('stillWorld',!running);
+ if(ready&&running&&!document.hidden)handle=requestAnimationFrame(run)
+}
+breeze.onclick=()=>{running=!running;choice=true;sync()};
+document.addEventListener('visibilitychange',sync);
+motion.addEventListener('change',()=>{if(!choice){running=!motion.matches;sync()}});
+function begin(){
+ if(ready)return;
+ water();hearths();banner();
+ hanging(563.7,289,-1,1,false);hanging(724.2,289,1,2,false);
+ hanging(392.6,917,-1,3,true);hanging(477.5,917,1,4,true);
+ ready=true;paint(clock,true);sync()
+}
+sync();
+if(paper.complete&&paper.naturalWidth)begin();else paper.addEventListener('load',begin,{once:true});
+})();
+
+// The Old Road · English and Chinese editions
+const chapters=[
+ ['Capital of Rohan','White flowers cover the barrows. Between them a road climbs to the gates of Edoras and the golden horses on the hill.'],
+ ['The Royal Tombs','The wind bends the white flowers low. For an instant, two lines of stones stand clear above the grass.'],
+ ['Beyond the Walls','The palisade still lies in shadow. Out in the meadow, the first light has caught the backs of the horses.'],
+ ['The Way In','Green banners stir between the watchtowers. Above a jumble of thatched roofs, the Golden Hall comes into view.'],
+ ['At First Light','Thin bars of sunlight fall between the awnings. Hens cross the road, picking at the grain beneath the stalls.'],
+ ['Houses on the Hill','Each house stands a little higher than its neighbour. From one doorstep you could almost touch the thatch below.'],
+ ['The Ascent','At the last bend the houses fall away. Stone steps take the place of the road. Two golden horses crown the gable.'],
+ ['The Golden Hall','The wind falls quiet at the door. Beyond the long hearth and the carved pillars, a golden sun hangs over the throne.'],
+ ['The River Valley','From the hall, the river looks like threads of silver. The white horse stirs on its banner above the valley.']
+];
+const phrases=['White flowers below Edoras','First light','Edoras at dusk','Flowers of the barrows','Morning pasture','Beneath the White Horse','The market wakes','Hearth smoke','Last light on the rooftops','The stone stair','Fire at the doors','The Golden Hall','The hearth','A horse in carved wood','The seat of the King','Wind in the valley'];
+const chinese=atlas.map(p=>[p.name,p.desc]);
+const oldCaps=gallery.map(e=>e.cap);
+const langButton=$('language');
+const changeText=(el,en)=>{el.dataset.zh??=el.textContent;el.textContent=english?en:el.dataset.zh};
+const ariaWords={'洛汗王城地图':'Map of Edoras','地图可拖动、双击或用滚轮缩放':'Drag to move. Use the wheel or double click to zoom.','地图操作':'Map tools','王城图志':'Guide to Edoras','洛汗双马与日轮':'The sun and twin horses of Rohan','放大查看正片画面':'Enlarge film still','上一站':'Previous stop','地标目录':'Places','关闭目录':'Close places','关闭说明':'Close guide','长风过洛汗选景':'Scenes from The Wind Over the Mark','关闭大图':'Close viewer','上一幅':'Previous image','下一幅':'Next image'};
+function language(en,init=false){
+ english=en;document.documentElement.lang=en?'en':'zh-CN';
+ document.title=en?'Edoras · The Wind Over the Mark':'埃多拉斯 · Edoras | 长风过洛汗';
+ for(const p of atlas){
+  p.name=en?p.en:chinese[p.i][0]; p.desc=en?chapters[p.i][1]:chinese[p.i][1];
+  if(p.pin){
+   p.pin.querySelector('span').textContent=p.name;
+   p.pin.setAttribute('aria-label',(en?'Map · ':'地图 · ')+p.name);
+   for(const b of p.entries){b.childNodes[1].nodeValue=p.name;b.setAttribute('aria-label',(en?'Visit ':'前往')+p.name)}
+  }
+ }
+ gallery.forEach((e,i)=>{e.cap=en?phrases[i]:oldCaps[i];e.p.photos[e.j][1]=e.cap});
+ for(const el of every('[aria-label]')){
+  const old=el.dataset.orig||el.getAttribute('aria-label');
+  if(ariaWords[old]){el.dataset.orig=old;el.setAttribute('aria-label',en?ariaWords[old]:old)}
+ }
+ langButton.textContent=en?'中':'EN';
+ const labels=['Zoom in','Zoom out','Fit map','Royal road','Landmarks',solo?'Exit art view':'Art view',root.classList.contains('stillWorld')?'Play animation':'Pause animation','Map guide','中文'];
+ every('.tools button').forEach((el,i)=>{
+  el.dataset.zh??=el.dataset.tip;
+  el.dataset.tip=en?labels[i]:el===langButton?'English':el.id==='breeze'?(root.classList.contains('stillWorld')?'开启风物':'暂停风物'):el.id==='solo'?(solo?'退出赏图':'赏图'):el.dataset.zh;
+  el.setAttribute('aria-label',el.dataset.tip)
+ });
+ $('begin').firstChild.nodeValue=en?'Take the Royal Road ':'沿御道入城 ';
+ $('paper').alt=en?'Edoras from above. A road climbs from the burial mounds through the South Gate to Meduseld.':'埃多拉斯手绘鸟瞰图，城外两排王冢之间的路穿过南门，沿山坡盘旋至金殿。';
+ $('home').textContent=$('all').textContent=en?'Overview':'王城全览';
+ $('index').querySelector('h2').childNodes[1].nodeValue=en?'Places of Edoras':'王城八景';
+ changeText(menu.querySelector('h2'),'Places of Edoras');
+ changeText($('help').querySelector('h2'),'The Wind Over the Mark');
+ changeText($('help').querySelector('summary'),'Terrain and imagery credits');
+ const guide=['Select a seal or an illustrated landmark. Take the Royal Road to follow the path up from the barrows. Open a picture to browse all 16 film stills.',
+ 'Drag to pan. Pinch, double-click or use the wheel to zoom. Pause the wind and water with the pause button. Use the arrow keys to visit another stop, Home to return and Esc to leave a view.',
+ 'This illustrated map follows the Blender sets of The Wind Over the Mark. The terrain, river and streets have been adapted for the film. Distances are approximate.'];
+ every('#help p').forEach((p,i)=>changeText(p,guide[i]));
+ const saved={camera,road,showPins,slide,solo};
+ if(solo)focusMap();
+ select(current);
+ if(!init){
+  if(saved.solo)focusMap();
+  road=saved.road;showPins=saved.showPins;layers();frameAt(saved.slide);layout();move(saved.camera,0)
+ }
+}
+langButton.onclick=()=>language(!english);
+language(location.search.includes('en'),true);
+
+// Site edition
+const startAt=Number(new URLSearchParams(location.search).get('place'));
+if(Number.isInteger(startAt)&&startAt>0&&startAt<=8)select(startAt);
+document.addEventListener('keydown',ev=>{
+ if(ev.key==='Escape'&&!document.querySelector('dialog[open]')&&!solo&&!current&&window.parent!==window){
+   ev.stopImmediatePropagation();window.parent.postMessage('closeAtlas','*')
+ }
+},true);
+</script></body></html>
